@@ -1,35 +1,37 @@
-import ProductRow from "./ProductRow";
-import sampleProducts from "../data/sample.js";
-export default function ProductTable(
-    categoryMap = {},
-    onEdit,
-    onDelete
-) {
-    const products = sampleProducts;
-    return (
-        <div className="product-table" >
-            <table>
-                <tr>
-                    <th>Ten</th>
-                    <th>SKU</th>
-                    <th>Danh muc</th>
-                    <th>Gia</th>
-                    <th>Ton kho</th>
-                    <th>Trang thai</th>
-                    <th>Thao tac</th>
-                </tr>
-                <tr>
-                    {products.map((product) => (
-                        <ProductRow
-                            key={product.id}
-                            product={product}
-                            categoryMap={categoryMap}
-                            onEdit={onEdit}
-                            onDelete={onEdit}
-                        />
-                    ))}
-                </tr>
-            </table>
-        </div>
-    )
+import ProductRow from './ProductRow.jsx';
+
+export default function ProductTable({
+  products = [],
+  categoryMap,
+  onEdit,
+  onDelete,
+}) {
+  return (
+    <div className="table-wrapper">
+      <table className="product-table">
+        <thead>
+          <tr>
+            <th>Tên</th>
+            <th>SKU</th>
+            <th>Danh mục</th>
+            <th>Giá</th>
+            <th>Tồn kho</th>
+            <th>Trạng thái</th>
+            <th>Thao tác</th>
+          </tr>
+        </thead>
+        <tbody>
+          {products.map((product) => (
+            <ProductRow
+              key={product.id}
+              product={product}
+              categoryMap={categoryMap}
+              onEdit={onEdit}
+              onDelete={onDelete}
+            />
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }

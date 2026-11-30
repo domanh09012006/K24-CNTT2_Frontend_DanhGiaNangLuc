@@ -1,16 +1,29 @@
-// HOAN_THIEN: dựng bố cục trang và khai báo các route theo đề (Mục 4.1, 4.2, 4.3).
-// Xoá đoạn return bên dưới khi bắt đầu làm bài.
-import ProductTable from './components/ProductTable.jsx';
+import { Link, Navigate, Route, Routes } from 'react-router-dom';
+import { ToastProvider } from './context/ToastContext.jsx';
+import ProductFormPage from './pages/ProductFormPage.jsx';
+import Products from './pages/Products.jsx';
+
 export default function App() {
-  return
-  <div>
-    <header>
-      HomeChef Admin
-    </header>
-    <main>
-      <Routes>
-        <Route path="/" element={<ProductTable />} />
-      </Routes>
-    </main>
-  </div>
+  return (
+    <ToastProvider>
+      <div className="app-shell">
+        <header className="app-header">
+          <div className="header-inner">
+            <Link to="/products" className="brand-title">
+              HomeChef Admin
+            </Link>
+          </div>
+        </header>
+        <main className="app-main">
+          <Routes>
+            <Route path="/" element={<Navigate to="/products" replace />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/products/new" element={<ProductFormPage />} />
+            <Route path="/products/:id/edit" element={<ProductFormPage />} />
+            <Route path="*" element={<Navigate to="/products" replace />} />
+          </Routes>
+        </main>
+      </div>
+    </ToastProvider>
+  );
 }
